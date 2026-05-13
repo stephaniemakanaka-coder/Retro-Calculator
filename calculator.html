@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pastel Retro Calculator</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+ margin: 0;
+ height: 100vh;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+
+ background: linear-gradient(135deg, #ffb3d9, #8be9ff, #caa6ff);
+ font-family: 'Press Start 2P', cursive;
+}
+
+/* MAIN BOX */
+.calculator {
+ width: 340px;
+ background: rgba(255,255,255,0.9);
+ border: 5px solid #111;
+ border-radius: 20px;
+ box-shadow: 0 18px 0 #111;
+ overflow: hidden;
+}
+
+/* SCREEN */
+.screen {
+ background: #12122b;
+ color: #7CFFCB;
+ padding: 15px;
+ min-height: 90px;
+ text-align: right;
+}
+
+.memory {
+ font-size: 9px;
+ color: #ffd166;
+ text-align: left;
+}
+
+.previous {
+ font-size: 9px;
+ opacity: 0.6;
+}
+
+.current {
+ font-size: 18px;
+ margin-top: 8px;
+}
+
+/* BUTTON GRID */
+.buttons {
+ display: grid;
+ grid-template-columns: repeat(4, 1fr);
+ gap: 6px;
+ padding: 10px;
+}
+
+/* BUTTONS */
+button {
+ padding: 16px;
+ font-size: 12px;
+ font-weight: 900;
+ border: 3px solid #111;
+ border-radius: 12px;
+ cursor: pointer;
+ background: #ff7aa2;
+ box-shadow: 0 5px 0 #111;
+ transition: 0.15s;
+}
+ button {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+ }
+button:hover {
+ transform: translateY(-2px);
+}
+
+button:active {
+ transform: translateY(3px);
+ box-shadow: 0 2px 0 #111;
+}
+
+/* COLOR VARIANTS */
+.blue { background: #5dd6ff; }
+.purple { background: #b68bff; }
+.green { background: #7dffb2; }
+.yellow { background: #ffd166; }
+.red { background: #ff5c8a; }
+
+.equals {
+ grid-column: span 2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+ <!-- SCREEN -->
+ <div class="screen">
+ <div class="memory">M: <span id="mem">0</span></div>
+ <div class="previous" id="prev"></div>
+ <div class="current" id="curr">0</div>
+ </div>
+
+ <!-- BUTTONS -->
+ <div class="buttons">
+
+ <!-- MEMORY -->
+ <button class="yellow" onclick="mc()">MC</button>
+ <button class="yellow" onclick="mr()">MR</button>
+ <button class="yellow" onclick="mplus()">M+</button>
+ <button class="yellow" onclick="mminus()">M-</button>
+
+ <!-- CORE -->
+ <button class="red" onclick="clearAll()">AC</button>
+ <button class="blue" onclick="append('/')">÷</button>
+ <button class="blue" onclick="append('*')">×</button>
+ <button class="purple" onclick="del()">DEL</button>
+
+ <button onclick="append('7')">7</button>
+ <button onclick="append('8')">8</button>
+ <button onclick="append('9')">9</button>
+ <button class="blue" onclick="append('-')">−</button>
+
+ <button onclick="append('4')">4</button>
+ <button onclick="append('5')">5</button>
+ <button onclick="append('6')">6</button>
+ <button class="blue" onclick="append('+')">+</button>
+
+ <button onclick="append('1')">1</button>
+ <button onclick="append('2')">2</button>
+ <button onclick="append('3')">3</button>
+ <button onclick="append('.')">.</button>
+
+ <button onclick="append('0')">0</button>
+ <button class="green equals" onclick="calc()">=</button>
+
+ </div>
+</div>
+
+<script>
+let curr = document.getElementById("curr");
+let prev = document.getElementById("prev");
+let memDisplay = document.getElementById("mem");
+
+let memory = 0;
+
+/* DISPLAY */
+function updateMem() {
+ memDisplay.innerText = memory;
+}
+
+/* INPUT */
+function append(val) {
+ if (curr.innerText === "0") {
+ curr.innerText = val;
+ } else {
+ curr.innerText += val;
+ }
+}
+
+/* CORE */
+function clearAll() {
+ curr.innerText = "0";
+ prev.innerText = "";
+}
+
+function del() {
+ curr.innerText = curr.innerText.slice(0, -1) || "0";
+}
+
+function calc() {
+ try {
+ prev.innerText = curr.innerText;
+ curr.innerText = eval(curr.innerText);
+ } catch {
+ curr.innerText = "Error";
+ }
+}
+
+/* MEMORY */
+function mc() {
+ memory = 0;
+ updateMem();
+}
+
+function mr() {
+ curr.innerText = memory;
+}
+
+function mplus() {
+ memory += Number(curr.innerText) || 0;
+ updateMem();
+}
+
+function mminus() {
+ memory -= Number(curr.innerText) || 0;
+ updateMem();
+}
+</script>
+
+</body>
+</html>
